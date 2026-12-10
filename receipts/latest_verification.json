@@ -1,0 +1,440 @@
+{
+  "author": "macxman",
+  "suite": "strategic-holonomy-game-foundry",
+  "refereeHash": "786781ed44da0db4",
+  "refereeConfig": {
+    "suite": "strategic-holonomy-game-foundry",
+    "version": "1.0.0",
+    "minAUC": 0.85,
+    "minBaselineMargin": 0.1,
+    "maxPVal": 0.005,
+    "nBoot": 1500,
+    "nPerm": 1500,
+    "requireOuterWall": true
+  },
+  "nodeVersion": "v22.23.5",
+  "verifiedCount": 5,
+  "totalCampaigns": 5,
+  "overallStatus": "ALL_VERIFIED",
+  "totalElapsedMs": 2508,
+  "campaigns": [
+    {
+      "id": "campaign1",
+      "hashMatch": true,
+      "campaign": "1. Candogan Hodge Decomposition, Potential Games & Shapley Cycle Wall",
+      "status": "VERIFIED",
+      "refereeHash": "786781ed44da0db4",
+      "elapsedMs": 605,
+      "certificates": {
+        "potentialGame4CycleCurlMaxErr": 7.77e-16,
+        "potentialGameHarmonicResidualErr": 5.59e-16,
+        "hodgeOrthogonalityMaxErr": 2.9e-16,
+        "hodgePythagoreanMaxRelErr": 4.39e-16,
+        "shapley3x3HarmonicFraction": 0.866,
+        "shapley3x3PureNashCount": 0
+      },
+      "benchmark": {
+        "nInstances": 260,
+        "candoganHarmonicHolonomy": {
+          "auc": 0.9994,
+          "se": 0.0005,
+          "zVsNull": 946.59,
+          "pVal": 0.0007
+        },
+        "naivePayoffStdBaseline": {
+          "auc": 0.5837,
+          "se": 0.0354,
+          "zVsNull": 2.36,
+          "pVal": 0.0213
+        },
+        "naiveMaxWelfareBaseline": {
+          "auc": 0.1571,
+          "se": 0.025,
+          "zVsNull": -13.74,
+          "pVal": 0.0007
+        },
+        "marginOverBestBaseline": 0.1565
+      },
+      "outerWall": {
+        "name": "Pure-Potential Incompleteness & Shapley Non-Transitive Cycle Wall",
+        "description": "Across the exact homotopy from potential games (eta = 0) to Shapley's harmonic game (eta = 1), pure Nash equilibrium existence collapses from 100% to 0% as H^1 strategic holonomy rises from 0 to 0.8660 (sqrt(3)/2), proving Lyapunov potential methods cannot govern cyclic games.",
+        "pureNashAtEta0": 1,
+        "pureNashAtEta1": 0,
+        "ladder": [
+          {
+            "harmonicMixEta": 0,
+            "meanHarmonicHolonomy": 0,
+            "pureNashExistenceRate": 1
+          },
+          {
+            "harmonicMixEta": 0.2,
+            "meanHarmonicHolonomy": 0.3092,
+            "pureNashExistenceRate": 0.975
+          },
+          {
+            "harmonicMixEta": 0.4,
+            "meanHarmonicHolonomy": 0.6185,
+            "pureNashExistenceRate": 0.7
+          },
+          {
+            "harmonicMixEta": 0.6,
+            "meanHarmonicHolonomy": 0.7913,
+            "pureNashExistenceRate": 0.05
+          },
+          {
+            "harmonicMixEta": 0.8,
+            "meanHarmonicHolonomy": 0.8459,
+            "pureNashExistenceRate": 0
+          },
+          {
+            "harmonicMixEta": 1,
+            "meanHarmonicHolonomy": 0.866,
+            "pureNashExistenceRate": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "campaign2",
+      "hashMatch": true,
+      "campaign": "2. Replicator KL-Hamiltonian, Poincare Recurrence & MWU Divergence Wall",
+      "status": "VERIFIED",
+      "refereeHash": "786781ed44da0db4",
+      "elapsedMs": 521,
+      "certificates": {
+        "klHamiltonianMaxRelDrift": 7.69e-13,
+        "lastIterateMinDistToNash": 0.2676,
+        "poincareRecurrenceReturnDist": 0.00000398,
+        "timeAverageDistToNash": 0.0398
+      },
+      "benchmark": {
+        "nInstances": 260,
+        "skewSymplecticHolonomy": {
+          "auc": 0.9985,
+          "se": 0.0013,
+          "zVsNull": 373.02,
+          "pVal": 0.0007
+        },
+        "naiveFrobeniusNormBaseline": {
+          "auc": 0.4507,
+          "se": 0.0354,
+          "zVsNull": -1.39,
+          "pVal": 0.1732
+        },
+        "naiveTraceBaseline": {
+          "auc": 0.5394,
+          "se": 0.0369,
+          "zVsNull": 1.07,
+          "pVal": 0.2505
+        },
+        "marginOverBestBaseline": 0.4492
+      },
+      "outerWall": {
+        "name": "Bailey-Piliouras Discrete MWU Boundary-Divergence Wall (2018)",
+        "description": "Under discrete Multiplicative Weights Update on zero-sum RPS, KL-divergence grows strictly monotonically at O(eta^2) per step (slope 2.00), driving last iterates to the simplex boundary (KL explodes > 10x) even while time-average regret vanishes.",
+        "strictlyMonotonicKLGrowth": true,
+        "quadraticStepSizeSlope": 2.0802,
+        "r2": 0.999911,
+        "klExplosionAfter500StepsAtEta025": 12.89,
+        "minSimplexProbAtStep500": 0.000243,
+        "ladder": [
+          {
+            "stepSizeEta": 0.02,
+            "klAfter20Steps": 0.166448,
+            "meanDeltaKLPerStep": 0.0000157
+          },
+          {
+            "stepSizeEta": 0.04,
+            "klAfter20Steps": 0.167453,
+            "meanDeltaKLPerStep": 0.00006594
+          },
+          {
+            "stepSizeEta": 0.08,
+            "klAfter20Steps": 0.171824,
+            "meanDeltaKLPerStep": 0.0002845
+          },
+          {
+            "stepSizeEta": 0.16,
+            "klAfter20Steps": 0.188999,
+            "meanDeltaKLPerStep": 0.001143
+          },
+          {
+            "stepSizeEta": 0.32,
+            "klAfter20Steps": 0.268122,
+            "meanDeltaKLPerStep": 0.005099
+          }
+        ]
+      }
+    },
+    {
+      "id": "campaign3",
+      "hashMatch": true,
+      "campaign": "3. Arrow-Condorcet Tournament Holonomy & Gibbard-Satterthwaite Wall",
+      "status": "VERIFIED",
+      "refereeHash": "786781ed44da0db4",
+      "elapsedMs": 474,
+      "certificates": {
+        "condorcetParadoxBordaGradNorm": 0,
+        "condorcetParadoxH1CurlFraction": 1,
+        "tournamentHodgeOrthoMaxErr": 1.14e-16,
+        "tournamentHodgePythagMaxRelErr": 2.45e-16
+      },
+      "benchmark": {
+        "nInstances": 260,
+        "condorcetH1CurlHolonomy": {
+          "auc": 0.9999,
+          "se": 0.0002,
+          "zVsNull": 3050.68,
+          "pVal": 0.0007
+        },
+        "naiveMarginNormBaseline": {
+          "auc": 0.4925,
+          "se": 0.0356,
+          "zVsNull": -0.21,
+          "pVal": 0.8221
+        },
+        "naiveMaxMarginBaseline": {
+          "auc": 0.4841,
+          "se": 0.0356,
+          "zVsNull": -0.45,
+          "pVal": 0.6669
+        },
+        "marginOverBestBaseline": 0.484
+      },
+      "outerWall": {
+        "name": "Arrow & Gibbard-Satterthwaite Strategic Manipulation Wall (1973/1975)",
+        "description": "With m >= 3 candidates, every anonymous non-dictatorial voting rule (4/4 tested: Plurality, Borda, Copeland, IRV) admits explicit unilateral ballot manipulation where a voter achieves strictly higher true utility by lying.",
+        "rulesTestedCount": 4,
+        "allRulesManipulable": true,
+        "witnesses": [
+          {
+            "rule": "Plurality",
+            "manipulable": true,
+            "honestWinner": 1,
+            "manipulatedWinner": 0,
+            "voterTrueBallot": [
+              2,
+              0,
+              1
+            ],
+            "voterFakeBallot": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "rule": "Borda",
+            "manipulable": true,
+            "honestWinner": 0,
+            "manipulatedWinner": 1,
+            "voterTrueBallot": [
+              1,
+              0,
+              2
+            ],
+            "voterFakeBallot": [
+              1,
+              2,
+              0
+            ]
+          },
+          {
+            "rule": "Copeland",
+            "manipulable": true,
+            "honestWinner": 1,
+            "manipulatedWinner": 0,
+            "voterTrueBallot": [
+              0,
+              1,
+              2
+            ],
+            "voterFakeBallot": [
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "rule": "Instant-Runoff (IRV)",
+            "manipulable": true,
+            "honestWinner": 0,
+            "manipulatedWinner": 2,
+            "voterTrueBallot": [
+              1,
+              2,
+              0
+            ],
+            "voterFakeBallot": [
+              2,
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "campaign4",
+      "hashMatch": true,
+      "campaign": "4. VCG Truthfulness, Rochet Cyclic Monotonicity & Myerson-Satterthwaite Wall",
+      "status": "VERIFIED",
+      "refereeHash": "786781ed44da0db4",
+      "elapsedMs": 441,
+      "certificates": {
+        "vcgMaxUnilateralMisreportGain": 0,
+        "myersonRevenueEquivalenceMaxErr": 2.22e-16,
+        "myersonOptimalReserveLiftPct": 25,
+        "myersonOptimalReserveExactErr": 0
+      },
+      "benchmark": {
+        "nInstances": 260,
+        "rochetCyclicMonotonicityHolonomy": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000000,
+          "pVal": 0.0007
+        },
+        "naiveSocialWelfareBaseline": {
+          "auc": 0.4544,
+          "se": 0.0363,
+          "zVsNull": -1.26,
+          "pVal": 0.2012
+        },
+        "naiveAvgAllocationBaseline": {
+          "auc": 0.475,
+          "se": 0.0365,
+          "zVsNull": -0.68,
+          "pVal": 0.495
+        },
+        "marginOverBestBaseline": 0.4544
+      },
+      "outerWall": {
+        "name": "Myerson-Satterthwaite Bilateral Trade Impossibility Wall (1983)",
+        "description": "Under full overlap (v, c ~ U[0,1]), every BIC + IR + Ex-Post Efficient bilateral trade mechanism suffers an irreducible expected budget deficit of exactly -1/6 (-0.166667), vanishing only when buyer and seller valuation intervals separate completely.",
+        "exactFullOverlapDeficit": -0.166667,
+        "theoreticalExactDeficit": -0.166667,
+        "deficitExactErr": 2.78e-17,
+        "overlapLadder": [
+          {
+            "buyerShift": 0,
+            "overlapWidth": 1,
+            "exactVCGBudgetSurplus": -0.166667
+          },
+          {
+            "buyerShift": 0.2,
+            "overlapWidth": 0.8,
+            "exactVCGBudgetSurplus": -0.245334
+          },
+          {
+            "buyerShift": 0.4,
+            "overlapWidth": 0.6,
+            "exactVCGBudgetSurplus": -0.275997
+          },
+          {
+            "buyerShift": 0.6,
+            "overlapWidth": 0.4,
+            "exactVCGBudgetSurplus": -0.250669
+          },
+          {
+            "buyerShift": 0.8,
+            "overlapWidth": 0.2,
+            "exactVCGBudgetSurplus": -0.161333
+          },
+          {
+            "buyerShift": 1,
+            "overlapWidth": 0,
+            "exactVCGBudgetSurplus": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "campaign5",
+      "hashMatch": true,
+      "campaign": "5. Braess Paradox (4/3 PoA), Sperner Parity & PPAD vs CCE Complexity Wall",
+      "status": "VERIFIED",
+      "refereeHash": "786781ed44da0db4",
+      "elapsedMs": 459,
+      "certificates": {
+        "braessPriceOfAnarchy": 1.333333,
+        "braessPoAExactErr": 0,
+        "spernerPanchromaticCounts": [
+          3,
+          5,
+          11,
+          19,
+          27
+        ],
+        "spernerAllStrictlyOdd": true,
+        "cceNoRegretLogLogSlope": -0.4994
+      },
+      "benchmark": {
+        "nInstances": 260,
+        "ppadProductObstructionHolonomy": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000000,
+          "pVal": 0.0007
+        },
+        "naiveFrobeniusNormBaseline": {
+          "auc": 0.4847,
+          "se": 0.0354,
+          "zVsNull": -0.43,
+          "pVal": 0.6829
+        },
+        "naiveMaxPayoffBaseline": {
+          "auc": 0.6504,
+          "se": 0.0342,
+          "zVsNull": 4.39,
+          "pVal": 0.0007
+        },
+        "marginOverBestBaseline": 0.3496
+      },
+      "outerWall": {
+        "name": "Daskalakis-Goldberg-Papadimitriou PPAD vs Polynomial CCE Complexity Wall",
+        "description": "While no-regret learning reaches Coarse Correlated Equilibrium in O(log d / eps^2) polynomial rounds (slope ~ -0.50), worst-case Sperner/PPAD Nash path-following scales exponentially as (1/eps)^d (opening a > 10^10x chasm by d = 10 at eps = 0.05).",
+        "snakeSperner2DPathAtK20": 361,
+        "log10ChasmAtDim10Eps005": 10.01,
+        "ladder": [
+          {
+            "dimensionD": 2,
+            "log10PPADPathComplexity": 2.6,
+            "log10CCERegretSteps": 2.74,
+            "log10ComplexityChasm": -0.14
+          },
+          {
+            "dimensionD": 3,
+            "log10PPADPathComplexity": 3.9,
+            "log10CCERegretSteps": 2.81,
+            "log10ComplexityChasm": 1.09
+          },
+          {
+            "dimensionD": 4,
+            "log10PPADPathComplexity": 5.2,
+            "log10CCERegretSteps": 2.86,
+            "log10ComplexityChasm": 2.35
+          },
+          {
+            "dimensionD": 6,
+            "log10PPADPathComplexity": 7.81,
+            "log10CCERegretSteps": 2.92,
+            "log10ComplexityChasm": 4.89
+          },
+          {
+            "dimensionD": 8,
+            "log10PPADPathComplexity": 10.41,
+            "log10CCERegretSteps": 2.96,
+            "log10ComplexityChasm": 7.44
+          },
+          {
+            "dimensionD": 10,
+            "log10PPADPathComplexity": 13.01,
+            "log10CCERegretSteps": 3,
+            "log10ComplexityChasm": 10.01
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+*.log
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.pdf

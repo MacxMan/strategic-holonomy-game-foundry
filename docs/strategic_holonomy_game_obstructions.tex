@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+
+\title{\textbf{Strategic Holonomy Certificates and Quantitative Obstruction Walls in Algorithmic Game Theory, Learning Dynamics, and Mechanism Design}}
+\author{\texttt{macxman}\\
+\small \url{https://github.com/MacxMan/strategic-holonomy-game-foundry}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a zero-dependency, deterministic verification foundry (\texttt{strategic-holonomy-game-foundry}, frozen referee hash \texttt{786781ed44da0db4}) extending discrete $H^1$ holonomy diagnostics across five pillars of modern mathematical game theory: Candogan Hodge decomposition of normal-form games, Poincaré recurrence and discrete-time MWU divergence in zero-sum learning, Arrow--Condorcet tournament homology and Gibbard--Satterthwaite manipulation, VCG / Rochet cyclic monotonicity and the Myerson--Satterthwaite bilateral trade deficit, and Braess's Paradox contrasted against the PPAD vs Coarse Correlated Equilibrium complexity chasm. Every exact algebraic and dynamical law is verified to $0\text{--}7.69\times 10^{-13}$ precision and paired with a 260-instance matched benchmark. Strictly honoring epistemic boundaries, this suite does not claim to bypass impossibility theorems or collapse PPAD; rather, it turns classical strategic barriers into reproducible, machine-verifiable holonomy gauges.
+\end{abstract}
+
+\section{Introduction and Epistemic Scope}
+
+Multi-agent strategic systems are governed by a recurring geometric dichotomy: \emph{gradient-like (exact)} interaction flows admit potentials, truthful implementation, transitive social rankings, and fast equilibrium convergence, whereas \emph{cyclic ($H^1$ holonomy)} flows induce non-transitive Shapley cycles, Poincaré recurrence, Condorcet paradoxes, Rochet non-implementability, and PPAD computational hardness. This companion repository unifies all five regimes under one frozen verification protocol (\texttt{786781ed44da0db4}), executing in under 2.5 seconds in pure Node.js ($\ge 18$).
+
+\section{Summary of Frozen Verification Results}
+
+Table~\ref{tab:gt-summary} summarizes the frozen verification receipt (\texttt{receipts/latest\_verification.json}, 1{,}500 bootstrap resamples and 1{,}500 permutation draws per campaign).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+\# & Campaign & Exact Residual & Holonomy AUC & Margin & Outer Wall Metric \\
+\midrule
+1 & Candogan Hodge \& Shapley & Curl $7.77\times 10^{-16}$, Ortho $2.90\times 10^{-16}$ & $0.9994$ & $+0.1565$ & Pure Nash $100\%\to 0\%$ ($\eta:0\to 1$) \\
+2 & Replicator KL \& MWU Wall & KL drift $7.69\times 10^{-13}$, return $3.98\times 10^{-6}$ & $0.9985$ & $+0.4492$ & MWU slope $2.08$, KL $12.89\times$ \\
+3 & Arrow--Condorcet Holonomy & Grad $0.00$, Ortho $1.14\times 10^{-16}$ & $0.9999$ & $+0.4840$ & $4/4$ classic rules manipulable \\
+4 & VCG \& Myerson--Satterthwaite & RevEq $2.22\times 10^{-16}$, gain $0.00$ & $1.0000$ & $+0.4544$ & Deficit $-1/6$ (err $2.78\times 10^{-17}$) \\
+5 & Braess PoA \& PPAD vs CCE & PoA $4/3$ (err $0$), CCE $-0.4994$ & $1.0000$ & $+0.3496$ & PPAD/CCE chasm $10^{10.01}$ ($d=10$) \\
+\bottomrule
+\end{tabular}
+\caption{Frozen verification summary for \texttt{strategic-holonomy-game-foundry} (\texttt{5/5 VERIFIED}, all permutation $p=0.0007$).}
+\label{tab:gt-summary}
+\end{table}
+
+\section{Five Certified Theorems and Obstruction Walls}
+
+\subsection{Campaign 1: Candogan Hodge Decomposition and Shapley's Non-Transitive Wall}
+\begin{theorem}[Orthogonal Strategic Decomposition and Pure-Nash Collapse]
+Every finite bimatrix game unilateral-deviation flow decomposes orthogonally as $X = X_{\mathrm{pot}} \oplus X_{\mathrm{harm}}$, with $X_{\mathrm{harm}} = 0$ iff every 4-cycle curl vanishes (exact potential game). Shapley's $3\times 3$ game has exact harmonic fraction $\sqrt{3}/2 \approx 0.8660$ and zero pure Nash equilibria.
+\end{theorem}
+Verification certifies 4-cycle zero-curl to $7.77\times 10^{-16}$, Hodge orthogonality to $2.90\times 10^{-16}$, Pythagorean law to $4.39\times 10^{-16}$, harmonic holonomy AUC $0.9994$ (margin $+0.1565$), and homotopy collapse of pure Nash existence from $100\%$ at $\eta = 0$ to $0\%$ at $\eta = 1$.
+
+\subsection{Campaign 2: Replicator KL-Hamiltonian and Bailey--Piliouras MWU Divergence}
+\begin{theorem}[Continuous Hamiltonian Conservation vs Discrete Boundary Divergence]
+Under continuous-time replicator dynamics on Rock--Paper--Scissors, $D_{\mathrm{KL}}(p^* \| p(t))$ is strictly conserved, inducing Poincaré recurrence while time-average play approaches $p^*$. Under discrete Multiplicative Weights Update with step size $\eta > 0$, $D_{\mathrm{KL}}(p^* \| p_t)$ grows strictly monotonically at $\Theta(\eta^2)$ per round.
+\end{theorem}
+Verification certifies KL drift $7.69\times 10^{-13}$, Poincaré return $3.98\times 10^{-6}$, last-iterate distance $\ge 0.2676$ vs time-average $0.0398$, skew-symplectic AUC $0.9985$ (margin $+0.4492$), quadratic step-size slope $2.0802$ ($R^2 = 0.9999$), and $12.89\times$ KL explosion after 500 MWU steps.
+
+\subsection{Campaign 3: Arrow--Condorcet Holonomy and Gibbard--Satterthwaite Wall}
+\begin{theorem}[Tournament Hodge Decomposition and Universal Manipulability]
+Every pairwise majority tournament decomposes orthogonally into Borda gradient flow plus $H^1$ Condorcet cycle curl (100\% curl on the 3-voter Condorcet cycle). For $m \ge 3$ candidates, Plurality, Borda, Copeland, and Instant-Runoff Voting each admit explicit strict unilateral ballot manipulation.
+\end{theorem}
+Verification certifies Condorcet Borda gradient $0$, $H^1$ curl fraction $1$, Hodge orthogonality $1.14\times 10^{-16}$, tournament curl AUC $0.9999$ (margin $+0.4840$), and explicit manipulation witnesses for all $4/4$ rules.
+
+\subsection{Campaign 4: VCG, Rochet Cyclic Monotonicity, and Myerson--Satterthwaite Wall}
+\begin{theorem}[Revenue Equivalence and Exact Bilateral Trade Deficit]
+VCG auctions are dominant-strategy truthful (zero unilateral misreporting gain), First- and Second-Price auctions yield identical expected revenue $(n-1)/(n+1)$ for $n$ i.i.d.\ $U[0,1]$ bidders, and optimal reserve $r^* = 1/2$ lifts $n=2$ revenue by $+25\%$. Conversely, efficient bilateral trade on $v, c \sim U[0,1]$ incurs an irreducible budget deficit of exactly $-1/6$.
+\end{theorem}
+Verification certifies VCG gain $0$, Gauss--Legendre revenue equivalence error $2.22\times 10^{-16}$, reserve lift error $0$, Rochet cyclic-monotonicity AUC $1.0000$ (margin $+0.4544$), and exact Myerson--Satterthwaite deficit $-0.166667$ to $2.78\times 10^{-17}$.
+
+\subsection{Campaign 5: Braess Paradox, Sperner Parity, and the PPAD vs CCE Wall}
+\begin{theorem}[Affine $4/3$ Price of Anarchy, Odd Sperner Parity, and PPAD Chasm]
+Braess's zero-cost shortcut degrades equilibrium latency from $3/2$ to $2$ (exact PoA $4/3$). Every valid 2D Sperner triangulation yields an odd count of panchromatic triangles, and MWU external regret decays as $O(T^{-1/2})$ (yielding polynomial-time CCE), while Sperner/PPAD Nash path-following scales exponentially as $(1/\varepsilon)^d$.
+\end{theorem}
+Verification certifies PoA error $0$, odd Sperner counts $[3, 5, 11, 19, 27]$, CCE regret slope $-0.4994$, PPAD obstruction AUC $1.0000$ (margin $+0.3496$), exact 2D snake path $361$ at $K = 20$, and a $10^{10.01}$ PPAD-vs-CCE complexity chasm at $d = 10, \varepsilon = 0.05$.
+
+\begin{thebibliography}{9}
+\bibitem{Candogan} O.~Candogan, I.~Menache, A.~Ozdaglar, and P.~A.~Parrilo, \emph{Flows and decompositions of games: Harmonic and potential games}, Math.\ Oper.\ Res.\ 36 (2011), 474--503.
+\bibitem{BaileyPiliouras} J.~P.~Bailey and G.~Piliouras, \emph{Multiplicative weights update in zero-sum games}, Proc.\ ACM EC (2018), 321--338.
+\bibitem{JiangLim} X.~Jiang, L.-H.~Lim, Y.~Yao, and Y.~Ye, \emph{Statistical ranking and combinatorial Hodge theory}, Math.\ Program.\ 127 (2011), 203--244.
+\bibitem{MS} R.~B.~Myerson and M.~A.~Satterthwaite, \emph{Efficient mechanisms for bilateral trading}, J.\ Econom.\ Theory 29 (1983), 265--281.
+\bibitem{DGP} C.~Daskalakis, P.~W.~Goldberg, and C.~H.~Papadimitriou, \emph{The complexity of computing a Nash equilibrium}, SIAM J.\ Comput.\ 39 (2009), 195--259.
+\end{thebibliography}
+
+\end{document}

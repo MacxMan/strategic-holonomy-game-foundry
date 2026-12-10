@@ -1,0 +1,35 @@
+{
+  "name": "strategic-holonomy-game-foundry",
+  "version": "1.0.0",
+  "description": "Zero-dependency deterministic verification foundry certifying five exact strategic-holonomy theorems and five quantitative obstruction walls in Algorithmic Game Theory, Learning Dynamics, Social Choice, and Mechanism Design.",
+  "type": "module",
+  "author": "macxman",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MacxMan/strategic-holonomy-game-foundry.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node scripts/run_all.mjs",
+    "verify:all": "node scripts/run_all.mjs",
+    "campaign1": "node src/campaign1_candogan_hodge_potential_games.mjs",
+    "campaign2": "node src/campaign2_poincare_recurrence_mwu_divergence.mjs",
+    "campaign3": "node src/campaign3_arrow_condorcet_social_choice_holonomy.mjs",
+    "campaign4": "node src/campaign4_vcg_myerson_satterthwaite_budget_wall.mjs",
+    "campaign5": "node src/campaign5_ppad_nash_vs_cce_complexity_wall.mjs"
+  },
+  "keywords": [
+    "algorithmic-game-theory",
+    "hodge-decomposition",
+    "potential-games",
+    "poincare-recurrence",
+    "social-choice",
+    "mechanism-design",
+    "myerson-satterthwaite",
+    "ppad",
+    "reproducible-verification"
+  ]
+}
