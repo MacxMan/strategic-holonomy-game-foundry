@@ -11,7 +11,7 @@ import crypto from "node:crypto";
 
 export const REFEREE_CONFIG = Object.freeze({
   suite: "strategic-holonomy-game-foundry",
-  version: "1.0.0",
+  version: "2.0.0",
   minAUC: 0.85,
   minBaselineMargin: 0.10,
   maxPVal: 0.005,

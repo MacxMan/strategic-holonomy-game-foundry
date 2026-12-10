@@ -1,10 +1,10 @@
 {
   "author": "macxman",
   "suite": "strategic-holonomy-game-foundry",
-  "refereeHash": "786781ed44da0db4",
+  "refereeHash": "52c91c7b89661a2a",
   "refereeConfig": {
     "suite": "strategic-holonomy-game-foundry",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "minAUC": 0.85,
     "minBaselineMargin": 0.1,
     "maxPVal": 0.005,
@@ -16,51 +16,88 @@
   "verifiedCount": 5,
   "totalCampaigns": 5,
   "overallStatus": "ALL_VERIFIED",
-  "totalElapsedMs": 2508,
+  "totalElapsedMs": 2639,
   "campaigns": [
     {
       "id": "campaign1",
       "hashMatch": true,
-      "campaign": "1. Candogan Hodge Decomposition, Potential Games & Shapley Cycle Wall",
+      "campaign": "1. ACT I (THE RISE): Tri-Centaur Optima, Additive SNR^2 & H^1 Hodge Foundations",
       "status": "VERIFIED",
-      "refereeHash": "786781ed44da0db4",
-      "elapsedMs": 605,
+      "refereeHash": "52c91c7b89661a2a",
+      "elapsedMs": 588,
       "certificates": {
-        "potentialGame4CycleCurlMaxErr": 7.77e-16,
-        "potentialGameHarmonicResidualErr": 5.59e-16,
-        "hodgeOrthogonalityMaxErr": 2.9e-16,
-        "hodgePythagoreanMaxRelErr": 4.39e-16,
+        "potential4CycleCurlMaxErr": 8.88e-16,
+        "hodgeOrthogonalityMaxErr": 3.42e-16,
         "shapley3x3HarmonicFraction": 0.866,
-        "shapley3x3PureNashCount": 0
+        "individualCentaurMuStar": 0.4444,
+        "individualCentaurDerivErr": 0,
+        "collectiveCentaurWStar": 0.2622,
+        "monocultureParadoxS0VsS1": "1.978 -> 1.406",
+        "additiveSNRLawErr": 8.88e-16,
+        "collectiveCentaurTotalSNR": 3.3843,
+        "giantsParadoxKLose5To500": "4.20 -> 1.61",
+        "sparseFederationBridgeDegreeDStar": 0.5385,
+        "sparseFederationGainOverCentral": 6.7
       },
       "benchmark": {
         "nInstances": 260,
-        "candoganHarmonicHolonomy": {
-          "auc": 0.9994,
-          "se": 0.0005,
-          "zVsNull": 946.59,
+        "triCentaurHolonomyIndex": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000000,
           "pVal": 0.0007
+        },
+        "naiveMeanAccuracyBaseline": {
+          "auc": 0.5327,
+          "se": 0.0358,
+          "zVsNull": 0.91,
+          "pVal": 0.3784
         },
         "naivePayoffStdBaseline": {
-          "auc": 0.5837,
-          "se": 0.0354,
-          "zVsNull": 2.36,
-          "pVal": 0.0213
+          "auc": 0.4963,
+          "se": 0.0365,
+          "zVsNull": -0.1,
+          "pVal": 0.9107
         },
-        "naiveMaxWelfareBaseline": {
-          "auc": 0.1571,
-          "se": 0.025,
-          "zVsNull": -13.74,
-          "pVal": 0.0007
-        },
-        "marginOverBestBaseline": 0.1565
+        "marginOverBestBaseline": 0.4673
       },
       "outerWall": {
-        "name": "Pure-Potential Incompleteness & Shapley Non-Transitive Cycle Wall",
-        "description": "Across the exact homotopy from potential games (eta = 0) to Shapley's harmonic game (eta = 1), pure Nash equilibrium existence collapses from 100% to 0% as H^1 strategic holonomy rises from 0 to 0.8660 (sqrt(3)/2), proving Lyapunov potential methods cannot govern cyclic games.",
-        "pureNashAtEta0": 1,
-        "pureNashAtEta1": 0,
-        "ladder": [
+        "name": "Capture Singularity c* = 1/(1+r) & Shapley Non-Transitive Cycle Wall",
+        "description": "Even at the height of the Tri-Centaur Rise, capturing just c* = 20% of crowd AI assistants under a 4x Brandolini asymmetry flips greater adoption from a shield into an institutional drag, while mixing Shapley H^1 holonomy collapses pure Nash existence from 100% to 0%.",
+        "captureSingularityCStar": 0.2,
+        "captureLadder": [
+          {
+            "captureFractionC": 0,
+            "marginalCrowdLeverage": 1,
+            "regime": "SHIELD"
+          },
+          {
+            "captureFractionC": 0.1,
+            "marginalCrowdLeverage": 0.5,
+            "regime": "SHIELD"
+          },
+          {
+            "captureFractionC": 0.2,
+            "marginalCrowdLeverage": 0,
+            "regime": "SINGULARITY"
+          },
+          {
+            "captureFractionC": 0.3,
+            "marginalCrowdLeverage": -0.5,
+            "regime": "INSTITUTIONAL_DRAG"
+          },
+          {
+            "captureFractionC": 0.4,
+            "marginalCrowdLeverage": -1,
+            "regime": "INSTITUTIONAL_DRAG"
+          },
+          {
+            "captureFractionC": 0.5,
+            "marginalCrowdLeverage": -1.5,
+            "regime": "INSTITUTIONAL_DRAG"
+          }
+        ],
+        "homotopyLadder": [
           {
             "harmonicMixEta": 0,
             "meanHarmonicHolonomy": 0,
@@ -68,22 +105,22 @@
           },
           {
             "harmonicMixEta": 0.2,
-            "meanHarmonicHolonomy": 0.3092,
-            "pureNashExistenceRate": 0.975
+            "meanHarmonicHolonomy": 0.1621,
+            "pureNashExistenceRate": 1
           },
           {
             "harmonicMixEta": 0.4,
-            "meanHarmonicHolonomy": 0.6185,
-            "pureNashExistenceRate": 0.7
+            "meanHarmonicHolonomy": 0.4265,
+            "pureNashExistenceRate": 0.875
           },
           {
             "harmonicMixEta": 0.6,
-            "meanHarmonicHolonomy": 0.7913,
-            "pureNashExistenceRate": 0.05
+            "meanHarmonicHolonomy": 0.6512,
+            "pureNashExistenceRate": 0.45
           },
           {
             "harmonicMixEta": 0.8,
-            "meanHarmonicHolonomy": 0.8459,
+            "meanHarmonicHolonomy": 0.8173,
             "pureNashExistenceRate": 0
           },
           {
@@ -97,71 +134,118 @@
     {
       "id": "campaign2",
       "hashMatch": true,
-      "campaign": "2. Replicator KL-Hamiltonian, Poincare Recurrence & MWU Divergence Wall",
+      "campaign": "2. ACT II (THE CRASH): Velocity Inversion, Homogenization, O-Ring Minimax & MWU Divergence",
       "status": "VERIFIED",
-      "refereeHash": "786781ed44da0db4",
-      "elapsedMs": 521,
+      "refereeHash": "52c91c7b89661a2a",
+      "elapsedMs": 534,
       "certificates": {
-        "klHamiltonianMaxRelDrift": 7.69e-13,
-        "lastIterateMinDistToNash": 0.2676,
-        "poincareRecurrenceReturnDist": 0.00000398,
-        "timeAverageDistToNash": 0.0398
+        "velocityCeilingMaxErr": 1.11e-16,
+        "postHocReachAtZ10": 0.035,
+        "postHocReachAtZ50": 0.0073,
+        "homogenizationCollapseFactor4To256": 10.74,
+        "oRingCornerAttackErr": 0,
+        "oRingCornerVsEqualSplit": "0.2000 vs 0.5720",
+        "overHardeningMarginalKillGain": 0,
+        "rpsKLHamiltonianMaxDrift": 2.62e-12,
+        "rpsPoincareReturnDist": 0.0003,
+        "rpsTimeAverageDistToNash": 0.012
       },
       "benchmark": {
         "nInstances": 260,
-        "skewSymplecticHolonomy": {
-          "auc": 0.9985,
-          "se": 0.0013,
-          "zVsNull": 373.02,
+        "oRingVelocityCrashDiagnostic": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000000,
           "pVal": 0.0007
         },
-        "naiveFrobeniusNormBaseline": {
-          "auc": 0.4507,
-          "se": 0.0354,
-          "zVsNull": -1.39,
-          "pVal": 0.1732
+        "naiveTotalBudgetBaseline": {
+          "auc": 0.2454,
+          "se": 0.0295,
+          "zVsNull": -8.62,
+          "pVal": 0.0007
         },
-        "naiveTraceBaseline": {
-          "auc": 0.5394,
-          "se": 0.0369,
-          "zVsNull": 1.07,
-          "pVal": 0.2505
+        "naiveMaxLayerBaseline": {
+          "auc": 0.5243,
+          "se": 0.0348,
+          "zVsNull": 0.7,
+          "pVal": 0.5137
         },
-        "marginOverBestBaseline": 0.4492
+        "marginOverBestBaseline": 0.2454
       },
       "outerWall": {
-        "name": "Bailey-Piliouras Discrete MWU Boundary-Divergence Wall (2018)",
-        "description": "Under discrete Multiplicative Weights Update on zero-sum RPS, KL-divergence grows strictly monotonically at O(eta^2) per step (slope 2.00), driving last iterates to the simplex boundary (KL explodes > 10x) even while time-average regret vanishes.",
-        "strictlyMonotonicKLGrowth": true,
-        "quadraticStepSizeSlope": 2.0802,
-        "r2": 0.999911,
-        "klExplosionAfter500StepsAtEta025": 12.89,
-        "minSimplexProbAtStep500": 0.000243,
-        "ladder": [
+        "name": "Public-Square Blackout Wall (Velocity + Homogenization + Corner Attack + O(eta^2) MWU)",
+        "description": "Post-hoc reach collapses to 0.0073 at velocity ratio z = 50, stronger AI shrinks diversity horizon by 10.74x, O-Ring corner attacks yield zero return on over-hardened layers, and discrete MWU spirals outward at exact O(eta^2) slope 2.08 with a 11.17x KL explosion.",
+        "mwuQuadraticSlope": 2.0809,
+        "mwuQuadraticR2": 1,
+        "mwuKLExplosionRatio": 11.17,
+        "mwuMinSimplexProb": 0.000225,
+        "velocityLadder": [
           {
-            "stepSizeEta": 0.02,
-            "klAfter20Steps": 0.166448,
-            "meanDeltaKLPerStep": 0.0000157
+            "velocityRatioZ": 0.01,
+            "peakVerifiedReach": 0.9454,
+            "optimalDelayTau": 4.6151
           },
           {
-            "stepSizeEta": 0.04,
-            "klAfter20Steps": 0.167453,
-            "meanDeltaKLPerStep": 0.00006594
+            "velocityRatioZ": 0.1,
+            "peakVerifiedReach": 0.7153,
+            "optimalDelayTau": 2.3979
           },
           {
-            "stepSizeEta": 0.08,
-            "klAfter20Steps": 0.171824,
-            "meanDeltaKLPerStep": 0.0002845
+            "velocityRatioZ": 0.5,
+            "peakVerifiedReach": 0.3849,
+            "optimalDelayTau": 1.0986
           },
           {
-            "stepSizeEta": 0.16,
-            "klAfter20Steps": 0.188999,
-            "meanDeltaKLPerStep": 0.001143
+            "velocityRatioZ": 1,
+            "peakVerifiedReach": 0.25,
+            "optimalDelayTau": 0.6931
           },
           {
-            "stepSizeEta": 0.32,
-            "klAfter20Steps": 0.268122,
-            "meanDeltaKLPerStep": 0.005099
+            "velocityRatioZ": 2,
+            "peakVerifiedReach": 0.1481,
+            "optimalDelayTau": 0.4055
+          },
+          {
+            "velocityRatioZ": 5,
+            "peakVerifiedReach": 0.067,
+            "optimalDelayTau": 0.1823
+          },
+          {
+            "velocityRatioZ": 10,
+            "peakVerifiedReach": 0.035,
+            "optimalDelayTau": 0.0953
+          },
+          {
+            "velocityRatioZ": 50,
+            "peakVerifiedReach": 0.0073,
+            "optimalDelayTau": 0.0198
+          }
+        ],
+        "homogenizationLadder": [
+          {
+            "aiOverHumanSNRRatio": 1,
+            "diversityHorizonT": 9999,
+            "asymptoticApprox": 10
+          },
+          {
+            "aiOverHumanSNRRatio": 4,
+            "diversityHorizonT": 6.9315,
+            "asymptoticApprox": 5
+          },
+          {
+            "aiOverHumanSNRRatio": 16,
+            "diversityHorizonT": 2.8768,
+            "asymptoticApprox": 2.5
+          },
+          {
+            "aiOverHumanSNRRatio": 64,
+            "diversityHorizonT": 1.3353,
+            "asymptoticApprox": 1.25
+          },
+          {
+            "aiOverHumanSNRRatio": 256,
+            "diversityHorizonT": 0.6454,
+            "asymptoticApprox": 0.625
           }
         ]
       }
@@ -169,107 +253,134 @@
     {
       "id": "campaign3",
       "hashMatch": true,
-      "campaign": "3. Arrow-Condorcet Tournament Holonomy & Gibbard-Satterthwaite Wall",
+      "campaign": "3. ACT III (THE DARK FOREST): Dead-Man's Deterrence, Dual Quorums & Galactic Contact Sim",
       "status": "VERIFIED",
-      "refereeHash": "786781ed44da0db4",
-      "elapsedMs": 474,
+      "refereeHash": "52c91c7b89661a2a",
+      "elapsedMs": 509,
       "certificates": {
-        "condorcetParadoxBordaGradNorm": 0,
-        "condorcetParadoxH1CurlFraction": 1,
-        "tournamentHodgeOrthoMaxErr": 1.14e-16,
-        "tournamentHodgePythagMaxRelErr": 2.45e-16
+        "deadManKDeterExactErrors": 0,
+        "outerQuorumTauStar": 0.3598,
+        "outerKLBalanceErr": 3.89e-16,
+        "innerQuorumNuStar": 0.3945,
+        "innerKLBalanceErr": 2.22e-16,
+        "naive1ofKSelfTriggerProbK45": 0.9006,
+        "quorumMaxTailProbK45": 1.13e-10,
+        "stealthDeterrenceCrossoverErr": 0,
+        "forestLogScalingKFor64x120": 30,
+        "galacticSimDualQuorumSurvival": 1,
+        "galacticSimPureStealthSurvival": 0.1094,
+        "galacticSimLoudShoutSurvival": 0
+      },
+      "galacticContactSimulation": {
+        "nCivs": 64,
+        "nEpochs": 120,
+        "results": [
+          {
+            "policy": "LOUD_SHOUT",
+            "survivalRate": 0,
+            "alive": 0,
+            "misfireDeaths": 0,
+            "strikeDeaths": 64,
+            "subversionDeaths": 0,
+            "deterredEncounters": 0
+          },
+          {
+            "policy": "NAIVE_1_OF_K",
+            "survivalRate": 0,
+            "alive": 0,
+            "misfireDeaths": 62,
+            "strikeDeaths": 2,
+            "subversionDeaths": 0,
+            "deterredEncounters": 0
+          },
+          {
+            "policy": "PURE_STEALTH",
+            "survivalRate": 0.1094,
+            "alive": 7,
+            "misfireDeaths": 0,
+            "strikeDeaths": 57,
+            "subversionDeaths": 0,
+            "deterredEncounters": 0
+          },
+          {
+            "policy": "DUAL_QUORUM",
+            "survivalRate": 1,
+            "alive": 64,
+            "misfireDeaths": 0,
+            "strikeDeaths": 0,
+            "subversionDeaths": 0,
+            "deterredEncounters": 127
+          }
+        ]
       },
       "benchmark": {
         "nInstances": 260,
-        "condorcetH1CurlHolonomy": {
-          "auc": 0.9999,
-          "se": 0.0002,
-          "zVsNull": 3050.68,
+        "dualChernoffAttributionMargin": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000000,
           "pVal": 0.0007
         },
-        "naiveMarginNormBaseline": {
-          "auc": 0.4925,
-          "se": 0.0356,
-          "zVsNull": -0.21,
-          "pVal": 0.8221
+        "naiveBeaconCountBaseline": {
+          "auc": 0.5154,
+          "se": 0.036,
+          "zVsNull": 0.43,
+          "pVal": 0.6689
         },
-        "naiveMaxMarginBaseline": {
-          "auc": 0.4841,
-          "se": 0.0356,
-          "zVsNull": -0.45,
-          "pVal": 0.6669
+        "naiveStealthBaseline": {
+          "auc": 0.4893,
+          "se": 0.0364,
+          "zVsNull": -0.29,
+          "pVal": 0.7608
         },
-        "marginOverBestBaseline": 0.484
+        "marginOverBestBaseline": 0.4846
       },
       "outerWall": {
-        "name": "Arrow & Gibbard-Satterthwaite Strategic Manipulation Wall (1973/1975)",
-        "description": "With m >= 3 candidates, every anonymous non-dictatorial voting rule (4/4 tested: Plurality, Borda, Copeland, IRV) admits explicit unilateral ballot manipulation where a voter achieves strictly higher true utility by lying.",
-        "rulesTestedCount": 4,
-        "allRulesManipulable": true,
-        "witnesses": [
+        "name": "The Attribution Singularity (a_attr <= pi_threat / q_third)",
+        "description": "Dual-quorum quiet deterrence rescues galactic survival from 10.9% (Pure Stealth) and 0.0% (Loud Shout) to 100.0%—until strike attribution drops to a*_attr = 0.5, where deterrence becomes impossible even with K = 10,000 beacons. Provenance cannot be escaped even in a Dark Forest.",
+        "attributionThresholdAStar": 0.5,
+        "attributionLadder": [
           {
-            "rule": "Plurality",
-            "manipulable": true,
-            "honestWinner": 1,
-            "manipulatedWinner": 0,
-            "voterTrueBallot": [
-              2,
-              0,
-              1
-            ],
-            "voterFakeBallot": [
-              0,
-              1,
-              2
-            ]
+            "attributionProbA": 1,
+            "deterrenceFeasible": true,
+            "requiredBeaconsK": 1,
+            "maxRetaliationAtK10000": 0.8
           },
           {
-            "rule": "Borda",
-            "manipulable": true,
-            "honestWinner": 0,
-            "manipulatedWinner": 1,
-            "voterTrueBallot": [
-              1,
-              0,
-              2
-            ],
-            "voterFakeBallot": [
-              1,
-              2,
-              0
-            ]
+            "attributionProbA": 0.8,
+            "deterrenceFeasible": true,
+            "requiredBeaconsK": 2,
+            "maxRetaliationAtK10000": 0.64
           },
           {
-            "rule": "Copeland",
-            "manipulable": true,
-            "honestWinner": 1,
-            "manipulatedWinner": 0,
-            "voterTrueBallot": [
-              0,
-              1,
-              2
-            ],
-            "voterFakeBallot": [
-              0,
-              2,
-              1
-            ]
+            "attributionProbA": 0.65,
+            "deterrenceFeasible": true,
+            "requiredBeaconsK": 3,
+            "maxRetaliationAtK10000": 0.52
           },
           {
-            "rule": "Instant-Runoff (IRV)",
-            "manipulable": true,
-            "honestWinner": 0,
-            "manipulatedWinner": 2,
-            "voterTrueBallot": [
-              1,
-              2,
-              0
-            ],
-            "voterFakeBallot": [
-              2,
-              0,
-              1
-            ]
+            "attributionProbA": 0.55,
+            "deterrenceFeasible": true,
+            "requiredBeaconsK": 4,
+            "maxRetaliationAtK10000": 0.44
+          },
+          {
+            "attributionProbA": 0.5,
+            "deterrenceFeasible": false,
+            "requiredBeaconsK": "INFINITY_IMPOSSIBLE",
+            "maxRetaliationAtK10000": 0.4
+          },
+          {
+            "attributionProbA": 0.35,
+            "deterrenceFeasible": false,
+            "requiredBeaconsK": "INFINITY_IMPOSSIBLE",
+            "maxRetaliationAtK10000": 0.28
+          },
+          {
+            "attributionProbA": 0.2,
+            "deterrenceFeasible": false,
+            "requiredBeaconsK": "INFINITY_IMPOSSIBLE",
+            "maxRetaliationAtK10000": 0.16
           }
         ]
       }
@@ -277,161 +388,234 @@
     {
       "id": "campaign4",
       "hashMatch": true,
-      "campaign": "4. VCG Truthfulness, Rochet Cyclic Monotonicity & Myerson-Satterthwaite Wall",
+      "campaign": "4. ACT IV (THE LOOP BACK): Zero-Knowledge Bridge, Sybil Duality & Civic Mechanism Loops",
       "status": "VERIFIED",
-      "refereeHash": "786781ed44da0db4",
-      "elapsedMs": 441,
+      "refereeHash": "52c91c7b89661a2a",
+      "elapsedMs": 501,
       "certificates": {
+        "nonZeroGenesisBlocked": true,
+        "zkBridgeReachedPublicSquare": true,
+        "zkStepsToFullCooperation": 5,
+        "sybilSafeMaxProfit": -0.5,
+        "sybilUnsafeShotgunProfit": 25,
+        "condorcetBordaGradMax": 0,
+        "condorcetH1CurlFraction": 1,
         "vcgMaxUnilateralMisreportGain": 0,
-        "myersonRevenueEquivalenceMaxErr": 2.22e-16,
-        "myersonOptimalReserveLiftPct": 25,
-        "myersonOptimalReserveExactErr": 0
+        "myersonRevEquivMaxErrN2To6": 3.33e-16
       },
+      "zkBridgeTrajectory": [
+        {
+          "step": 0,
+          "exposureX": 0,
+          "safeMaxNextX": 0.04,
+          "phase": "ZK_GENESIS_W0"
+        },
+        {
+          "step": 1,
+          "exposureX": 0.04,
+          "safeMaxNextX": 0.115,
+          "phase": "CORRIDOR_WIDENING"
+        },
+        {
+          "step": 2,
+          "exposureX": 0.115,
+          "safeMaxNextX": 0.2679,
+          "phase": "CORRIDOR_WIDENING"
+        },
+        {
+          "step": 3,
+          "exposureX": 0.2679,
+          "safeMaxNextX": 0.5267,
+          "phase": "CORRIDOR_WIDENING"
+        },
+        {
+          "step": 4,
+          "exposureX": 0.5267,
+          "safeMaxNextX": 0.9046,
+          "phase": "CORRIDOR_WIDENING"
+        },
+        {
+          "step": 5,
+          "exposureX": 0.9046,
+          "safeMaxNextX": 1,
+          "phase": "PUBLIC_SQUARE_RESTORED"
+        }
+      ],
       "benchmark": {
         "nInstances": 260,
-        "rochetCyclicMonotonicityHolonomy": {
+        "bridgeAndCycleHolonomyIndex": {
           "auc": 1,
           "se": 0,
           "zVsNull": 500000000,
           "pVal": 0.0007
         },
-        "naiveSocialWelfareBaseline": {
-          "auc": 0.4544,
+        "naiveSurplusBaseline": {
+          "auc": 0.5092,
           "se": 0.0363,
-          "zVsNull": -1.26,
-          "pVal": 0.2012
+          "zVsNull": 0.25,
+          "pVal": 0.8115
         },
-        "naiveAvgAllocationBaseline": {
-          "auc": 0.475,
-          "se": 0.0365,
-          "zVsNull": -0.68,
-          "pVal": 0.495
+        "naiveMarginBaseline": {
+          "auc": 0.5196,
+          "se": 0.0347,
+          "zVsNull": 0.57,
+          "pVal": 0.571
         },
-        "marginOverBestBaseline": 0.4544
+        "marginOverBestBaseline": 0.4804
       },
       "outerWall": {
-        "name": "Myerson-Satterthwaite Bilateral Trade Impossibility Wall (1983)",
-        "description": "Under full overlap (v, c ~ U[0,1]), every BIC + IR + Ex-Post Efficient bilateral trade mechanism suffers an irreducible expected budget deficit of exactly -1/6 (-0.166667), vanishing only when buyer and seller valuation intervals separate completely.",
-        "exactFullOverlapDeficit": -0.166667,
-        "theoreticalExactDeficit": -0.166667,
-        "deficitExactErr": 2.78e-17,
-        "overlapLadder": [
-          {
-            "buyerShift": 0,
-            "overlapWidth": 1,
-            "exactVCGBudgetSurplus": -0.166667
-          },
-          {
-            "buyerShift": 0.2,
-            "overlapWidth": 0.8,
-            "exactVCGBudgetSurplus": -0.245334
-          },
-          {
-            "buyerShift": 0.4,
-            "overlapWidth": 0.6,
-            "exactVCGBudgetSurplus": -0.275997
-          },
-          {
-            "buyerShift": 0.6,
-            "overlapWidth": 0.4,
-            "exactVCGBudgetSurplus": -0.250669
-          },
-          {
-            "buyerShift": 0.8,
-            "overlapWidth": 0.2,
-            "exactVCGBudgetSurplus": -0.161333
-          },
-          {
-            "buyerShift": 1,
-            "overlapWidth": 0,
-            "exactVCGBudgetSurplus": 0
-          }
-        ]
+        "name": "Double Bootstrap Wall: Genesis Windfall Freeze, 4/4 Gibbard-Satterthwaite & -1/6 Bilateral Deficit",
+        "description": "A Zero-Knowledge opening step (W(dx_0) = 0) recursively widens the trust corridor back to x = 1.000 in 5 epochs, closing the loop from gamma = 0 to gamma > 0—where public-square mechanisms immediately re-encounter 4/4 Gibbard-Satterthwaite voting manipulation and the exact -1/6 (-0.166667) Myerson-Satterthwaite bilateral trade deficit.",
+        "gibbardSatterthwaiteManipulatedRules": "4/4",
+        "myersonSatterthwaiteExactBudget": -0.166667,
+        "myersonSatterthwaiteDeficitErr": 2.78e-17
       }
     },
     {
       "id": "campaign5",
       "hashMatch": true,
-      "campaign": "5. Braess Paradox (4/3 PoA), Sperner Parity & PPAD vs CCE Complexity Wall",
+      "campaign": "5. ACT V (THE RECKONING): Correlation Floors, Fanatic Containment, K_peak Crash & PPAD Wall",
       "status": "VERIFIED",
-      "refereeHash": "786781ed44da0db4",
-      "elapsedMs": 459,
+      "refereeHash": "52c91c7b89661a2a",
+      "elapsedMs": 501,
       "certificates": {
-        "braessPriceOfAnarchy": 1.333333,
-        "braessPoAExactErr": 0,
-        "spernerPanchromaticCounts": [
-          3,
-          5,
-          11,
-          19,
-          27
+        "betaBinomialFloorMu25Rho10": 0.053,
+        "stackDiversityEffectiveSum": 0.26,
+        "stackDiversityDStar": 0.6178,
+        "stackDiversityLRequiredFor10k": 23,
+        "fanaticThresholdPhiFStar": 0.1667,
+        "fanaticDeterrenceInvarianceErr": 0,
+        "complexityFragilityKPeak": 19.58,
+        "complexityElasticityAtKPeak": 1,
+        "coupledORingDetJDecoupledVsLocked": "0.94 vs -0.08",
+        "braessPriceOfAnarchyErr": 0,
+        "spernerOddPanchromaticCounts": [
+          1,
+          13,
+          31,
+          55,
+          91
         ],
-        "spernerAllStrictlyOdd": true,
-        "cceNoRegretLogLogSlope": -0.4994
+        "cceAdversarialRegretSlope": -0.4999
       },
       "benchmark": {
         "nInstances": 260,
-        "ppadProductObstructionHolonomy": {
+        "adversarialStressSurvivalIndex": {
           "auc": 1,
           "se": 0,
           "zVsNull": 500000000,
           "pVal": 0.0007
         },
-        "naiveFrobeniusNormBaseline": {
-          "auc": 0.4847,
+        "naiveIIDChernoffBaseline": {
+          "auc": 0.5323,
+          "se": 0.0361,
+          "zVsNull": 0.9,
+          "pVal": 0.3544
+        },
+        "naiveBeaconCountBaseline": {
+          "auc": 0.5425,
           "se": 0.0354,
-          "zVsNull": -0.43,
-          "pVal": 0.6829
+          "zVsNull": 1.2,
+          "pVal": 0.2378
         },
-        "naiveMaxPayoffBaseline": {
-          "auc": 0.6504,
-          "se": 0.0342,
-          "zVsNull": 4.39,
-          "pVal": 0.0007
-        },
-        "marginOverBestBaseline": 0.3496
+        "marginOverBestBaseline": 0.4575
       },
       "outerWall": {
-        "name": "Daskalakis-Goldberg-Papadimitriou PPAD vs Polynomial CCE Complexity Wall",
-        "description": "While no-regret learning reaches Coarse Correlated Equilibrium in O(log d / eps^2) polynomial rounds (slope ~ -0.50), worst-case Sperner/PPAD Nash path-following scales exponentially as (1/eps)^d (opening a > 10^10x chasm by d = 10 at eps = 0.05).",
-        "snakeSperner2DPathAtK20": 361,
-        "log10ChasmAtDim10Eps005": 10.01,
-        "ladder": [
+        "name": "The Four-Fold Reckoning Horizon (Correlation, Fanatics, Complexity-Fragility & PPAD)",
+        "description": "Breaking our own Acts I-IV idealizations exposes four hard outer walls: 10% correlation leaves an irreducible 5.30% floor at K = inf (fixed only by independent stacks L); fanatic priors > 16.67% freeze the ZK Bridge dead; complexity drag peaks at K_peak = 19.58 (elasticity = 1.0000) and crashes past it; coupled O-Ring det J = -0.08 < 0 triggers Pareto Lock-In alongside a 10^10.05 PPAD vs CCE chasm.",
+        "ppadVsCceLog10ChasmD10Eps005": 10.05,
+        "correlationFloorLadder": [
           {
-            "dimensionD": 2,
-            "log10PPADPathComplexity": 2.6,
-            "log10CCERegretSteps": 2.74,
-            "log10ComplexityChasm": -0.14
+            "exchangeableRho": 0.001,
+            "asymptoticFailureFloorKInf": 0
           },
           {
-            "dimensionD": 3,
-            "log10PPADPathComplexity": 3.9,
-            "log10CCERegretSteps": 2.81,
-            "log10ComplexityChasm": 1.09
+            "exchangeableRho": 0.02,
+            "asymptoticFailureFloorKInf": 0.0002
           },
           {
-            "dimensionD": 4,
-            "log10PPADPathComplexity": 5.2,
-            "log10CCERegretSteps": 2.86,
-            "log10ComplexityChasm": 2.35
+            "exchangeableRho": 0.05,
+            "asymptoticFailureFloorKInf": 0.0112
           },
           {
-            "dimensionD": 6,
-            "log10PPADPathComplexity": 7.81,
-            "log10CCERegretSteps": 2.92,
-            "log10ComplexityChasm": 4.89
+            "exchangeableRho": 0.1,
+            "asymptoticFailureFloorKInf": 0.053
           },
           {
-            "dimensionD": 8,
-            "log10PPADPathComplexity": 10.41,
-            "log10CCERegretSteps": 2.96,
-            "log10ComplexityChasm": 7.44
+            "exchangeableRho": 0.2,
+            "asymptoticFailureFloorKInf": 0.125
           },
           {
-            "dimensionD": 10,
-            "log10PPADPathComplexity": 13.01,
-            "log10CCERegretSteps": 3,
-            "log10ComplexityChasm": 10.01
+            "exchangeableRho": 0.35,
+            "asymptoticFailureFloorKInf": 0.1867
+          }
+        ],
+        "screeningLadder": [
+          {
+            "fanaticMimicryLambda": 0.5,
+            "requiredScreeningRoundsMStar": 3
+          },
+          {
+            "fanaticMimicryLambda": 0.75,
+            "requiredScreeningRoundsMStar": 5
+          },
+          {
+            "fanaticMimicryLambda": 0.9,
+            "requiredScreeningRoundsMStar": 14
+          },
+          {
+            "fanaticMimicryLambda": 0.95,
+            "requiredScreeningRoundsMStar": 28
+          },
+          {
+            "fanaticMimicryLambda": 0.99,
+            "requiredScreeningRoundsMStar": 141
+          },
+          {
+            "fanaticMimicryLambda": 0.999,
+            "requiredScreeningRoundsMStar": 1409
+          }
+        ],
+        "complexityCurve": [
+          {
+            "beaconsK": 5,
+            "securityExponentEK": 2.1,
+            "chernoffRateDStar": 0.42
+          },
+          {
+            "beaconsK": 10,
+            "securityExponentEK": 3.2884,
+            "chernoffRateDStar": 0.3288
+          },
+          {
+            "beaconsK": 15,
+            "securityExponentEK": 3.8642,
+            "chernoffRateDStar": 0.2576
+          },
+          {
+            "beaconsK": 22,
+            "securityExponentEK": 3.9753,
+            "chernoffRateDStar": 0.1807
+          },
+          {
+            "beaconsK": 30,
+            "securityExponentEK": 3.4699,
+            "chernoffRateDStar": 0.1157
+          },
+          {
+            "beaconsK": 45,
+            "securityExponentEK": 1.7276,
+            "chernoffRateDStar": 0.0384
+          },
+          {
+            "beaconsK": 58,
+            "securityExponentEK": 0.3553,
+            "chernoffRateDStar": 0.0061
+          },
+          {
+            "beaconsK": 65,
+            "securityExponentEK": 0.0149,
+            "chernoffRateDStar": 0.0002
           }
         ]
       }

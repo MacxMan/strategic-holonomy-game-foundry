@@ -1,14 +1,18 @@
 /**
- * STRATEGIC HOLONOMY & GAME THEORY ENGINE
- * =======================================
- * Exact discrete algebraic-topology & algorithmic game theory primitives:
- *  - Candogan-Menache-Ozdaglar-Parrilo (2011) Hodge Decomposition of 2-player
- *    bimatrix games (A, B) into exact Potential (exact 1-form d0 phi) and
- *    Harmonic Strategic Holonomy (divergence-free cyclic flow X_harm)
- *  - Exact 4-cycle strategic curl operator on unilateral deviation graphs
- *  - Exact Tournament Hodge decomposition (Borda gradient vs Condorcet H^1 curl)
+ * STRATEGIC HOLONOMY, EPISTEMIC CONTROL & GALACTIC CONTACT ENGINE
+ * ===============================================================
+ * Exact discrete algebraic-topology, algorithmic game theory, asymmetric
+ * epistemic control, and Dark Forest / recursive galactic contact primitives:
+ *  - Candogan-Menache-Ozdaglar-Parrilo (2011) Hodge Decomposition of bimatrix games
+ *  - Exact 4-cycle strategic curl operator & Tournament Hodge decomposition
  *  - Exact Replicator ODE (RK4) & Multiplicative Weights Update (MWU) engines
- *  - Exact KL-divergence Hamiltonian D_KL(p* || p)
+ *  - Tri-Centaur Optima, Additive SNR^2 Law, Capture Singularity & Scale Inversion
+ *  - Epistemic O-Ring Minimax, Velocity-Inversion Ceiling & Homogenization Horizon
+ *  - Binary KL Divergence, Sanov/Chernoff Optimal Quorum Thresholds (tau*, nu*)
+ *  - Recursive N-Body Galactic Contact Simulator (Stealth vs Shout vs Dual-Quorum)
+ *  - Zero-Knowledge Bridge Dynamic Corridor Solver (W(dx_0) = 0 Genesis Law)
+ *  - Regularized Incomplete Beta Tail (de Finetti / Beta-Binomial Correlation Floor)
+ *  - Complexity-Fragility Elasticity & Coupled O-Ring Jacobian Evaluator
  * Zero external dependencies — pure Node.js (>= 18).
  * Author: macxman
  */
@@ -34,15 +38,6 @@ export function solveLinearSystem(A, b) {
   return M.map(row => row[n]);
 }
 
-/**
- * Exact Candogan Hodge Decomposition of an m x n bimatrix game (A, B):
- * Vertices V = { (i, j) : 0 <= i < m, 0 <= j < n } (size N = m * n)
- * Directed unilateral-deviation edges E:
- *  - Row deviations: ((i, j) -> (i', j)) with i < i', flow X = A[i'][j] - A[i][j]
- *  - Col deviations: ((i, j) -> (i, j')) with j < j', flow X = B[i][j'] - B[i][j]
- * Exact least-squares potential phi solves graph Laplacian L_0 phi = div(X) (with phi[0] = 0),
- * giving X_pot = d0(phi) and X_harm = X - X_pot with exact orthogonality <X_pot, X_harm> = 0!
- */
 export function candoganHodgeDecomposition(A, B) {
   const m = A.length;
   const n = A[0].length;
@@ -65,7 +60,6 @@ export function candoganHodgeDecomposition(A, B) {
     }
   }
 
-  // Build Laplacian L = d0^T d0 and rhs = d0^T X
   const L = Array.from({ length: V }, () => new Array(V).fill(0));
   const rhs = new Array(V).fill(0);
   for (const e of edges) {
@@ -73,12 +67,10 @@ export function candoganHodgeDecomposition(A, B) {
     L[e.v][e.v] += 1;
     L[e.u][e.v] -= 1;
     L[e.v][e.u] -= 1;
-    // (d0 phi)(u -> v) = phi[v] - phi[u], so (d0^T X)[v] += X, [u] -= X
     rhs[e.v] += e.flow;
     rhs[e.u] -= e.flow;
   }
 
-  // Gauge fix phi[0] = 0
   for (let j = 0; j < V; j++) {
     L[0][j] = 0;
     L[j][0] = 0;
@@ -98,7 +90,6 @@ export function candoganHodgeDecomposition(A, B) {
     innerPotHarm += pot * harm;
   }
 
-  // Exact 4-cycle strategic curl on every rectangle (i,j) -> (i',j) -> (i',j') -> (i,j') -> (i,j)
   let max4CycleCurl = 0;
   let sum4CycleCurl2 = 0;
   for (let i = 0; i < m; i++) {
@@ -158,12 +149,6 @@ export function countPureNash(A, B) {
   return count;
 }
 
-/**
- * Exact Hodge Decomposition of a skew-symmetric pairwise tournament matrix M (M^T = -M)
- * on complete graph K_m (Jiang-Lim-Yao-Ye 2011):
- * Gradient potential s_i = (1/m) sum_j M_{ij} (exact Borda score!),
- * M_grad[i][j] = s_i - s_j, M_curl[i][j] = M[i][j] - (s_i - s_j).
- */
 export function tournamentHodgeDecomposition(M) {
   const m = M.length;
   const s = new Array(m).fill(0);
@@ -203,9 +188,27 @@ export function klDivergence(pStar, p) {
   return d;
 }
 
-/**
- * Symmetric zero-sum / population Replicator Dynamics: dp_i/dt = p_i * ((A p)_i - p^T A p)
- */
+export function binaryKL(x, y) {
+  const cx = Math.min(1 - 1e-15, Math.max(1e-15, x));
+  const cy = Math.min(1 - 1e-15, Math.max(1e-15, y));
+  return cx * Math.log(cx / cy) + (1 - cx) * Math.log((1 - cx) / (1 - cy));
+}
+
+export function optimalChernoffQuorum(pFail, pNoise) {
+  if (pFail + pNoise >= 1) return { feasible: false, tauStar: NaN, dStar: 0 };
+  const num = Math.log((1 - pNoise) / pFail);
+  const den = Math.log(((1 - pFail) * (1 - pNoise)) / (pFail * pNoise));
+  const tauStar = num / den;
+  const dNoise = binaryKL(tauStar, pNoise);
+  const dFail = binaryKL(tauStar, 1 - pFail);
+  return {
+    feasible: true,
+    tauStar,
+    dStar: 0.5 * (dNoise + dFail),
+    klBalanceErr: Math.abs(dNoise - dFail)
+  };
+}
+
 export function replicatorRHS(A, p) {
   const n = p.length;
   const Ap = new Array(n).fill(0);
@@ -235,10 +238,6 @@ export function replicatorRK4Step(A, p, dt) {
   return next.map(v => v / sum);
 }
 
-/**
- * Discrete-time Multiplicative Weights Update (MWU) step for symmetric game A:
- * p_{t+1}[i] proportional to p_t[i] * exp(eta * (A p_t)_i)
- */
 export function mwuStep(A, p, eta) {
   const n = p.length;
   const u = new Array(n).fill(0);
@@ -254,4 +253,137 @@ export function mwuStep(A, p, eta) {
     sum += next[i];
   }
   return next.map(v => v / sum);
+}
+
+/**
+ * Exact log-Gamma via Lanczos approximation (precision ~1e-15)
+ */
+export function logGamma(z) {
+  const g = 7;
+  const c = [
+    0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+    771.32342877765313, -176.61502916214059, 12.507343278686905,
+    -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+  ];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+  z -= 1;
+  let x = c[0];
+  for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
+  const t = z + g + 0.5;
+  return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+
+/**
+ * Regularized incomplete beta I_x(a, b) via Lentz continued fraction
+ */
+export function regularizedIncompleteBeta(x, a, b) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const lnBeta = logGamma(a) + logGamma(b) - logGamma(a + b);
+  const front = Math.exp(Math.log(x) * a + Math.log(1 - x) * b - lnBeta);
+  const cf = (xx, aa, bb) => {
+    const maxIter = 200;
+    const eps = 3e-14;
+    const fpmin = 1e-300;
+    let qab = aa + bb;
+    let qap = aa + 1;
+    let qam = aa - 1;
+    let c = 1;
+    let d = 1 - (qab * xx) / qap;
+    if (Math.abs(d) < fpmin) d = fpmin;
+    d = 1 / d;
+    let h = d;
+    for (let m = 1; m <= maxIter; m++) {
+      const m2 = 2 * m;
+      let aaTerm = (m * (bb - m) * xx) / ((qam + m2) * (aa + m2));
+      d = 1 + aaTerm * d;
+      if (Math.abs(d) < fpmin) d = fpmin;
+      c = 1 + aaTerm / c;
+      if (Math.abs(c) < fpmin) c = fpmin;
+      d = 1 / d;
+      h *= d * c;
+      aaTerm = (-(aa + m) * (qab + m) * xx) / ((aa + m2) * (qap + m2));
+      d = 1 + aaTerm * d;
+      if (Math.abs(d) < fpmin) d = fpmin;
+      c = 1 + aaTerm / c;
+      if (Math.abs(c) < fpmin) c = fpmin;
+      d = 1 / d;
+      const del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) < eps) break;
+    }
+    return h;
+  };
+  if (x < (a + 1) / (a + b + 2)) return (front * cf(x, a, b)) / a;
+  return 1 - (front * cf(1 - x, b, a)) / b;
+}
+
+/**
+ * Exact de Finetti / Beta-Binomial asymptotic correlation floor P(P >= tau)
+ * where P ~ Beta(a, b) with mean mu and exchangeable correlation rho = 1 / (a + b + 1).
+ */
+export function betaBinomialAsymptoticFloor(mu, rho, tau) {
+  if (rho <= 0) return tau <= mu ? 1 : 0;
+  const totalMass = (1 - rho) / rho;
+  const a = mu * totalMass;
+  const b = (1 - mu) * totalMass;
+  return 1 - regularizedIncompleteBeta(tau, a, b);
+}
+
+/**
+ * Exact Collective Centaur squared epistemic SNR S(w) (Theorem 3)
+ */
+export function collectiveCentaurSNR(w, qH, rhoH, qA, rhoA, rhoHA = 0) {
+  const mH = qH - 0.5;
+  const mA = qA - 0.5;
+  const vH = rhoH * qH * (1 - qH);
+  const vA = rhoA * qA * (1 - qA);
+  const vHA = rhoHA * Math.sqrt(qH * (1 - qH) * qA * (1 - qA));
+  const M = (1 - w) * mH + w * mA;
+  const V = (1 - w) * (1 - w) * vH + 2 * w * (1 - w) * vHA + w * w * vA;
+  return (M * M) / Math.max(1e-18, V);
+}
+
+/**
+ * Exact binomial tail P(Bin(n, p) >= k) computed in log-space for numerical stability.
+ */
+export function binomialUpperTail(n, p, k) {
+  if (k <= 0) return 1;
+  if (k > n) return 0;
+  if (p <= 0) return 0;
+  if (p >= 1) return 1;
+  const lnN = logGamma(n + 1);
+  const lnP = Math.log(p);
+  const lnQ = Math.log(1 - p);
+  let sum = 0;
+  for (let j = k; j <= n; j++) {
+    const lnTerm = lnN - logGamma(j + 1) - logGamma(n - j + 1) + j * lnP + (n - j) * lnQ;
+    sum += Math.exp(lnTerm);
+  }
+  return Math.min(1, sum);
+}
+
+/**
+ * Exact 5-point Gauss-Legendre quadrature on [a, b] (exact for polynomials up to degree 9)
+ */
+export function gaussLegendre5(fn, a, b) {
+  const nodes = [
+    -0.906179845938664,
+    -0.5384693101056831,
+    0,
+    0.5384693101056831,
+    0.906179845938664
+  ];
+  const weights = [
+    0.2369268850561891,
+    0.4786286704993665,
+    0.5688888888888889,
+    0.4786286704993665,
+    0.2369268850561891
+  ];
+  const half = 0.5 * (b - a);
+  const mid = 0.5 * (a + b);
+  let sum = 0;
+  for (let i = 0; i < 5; i++) sum += weights[i] * fn(mid + half * nodes[i]);
+  return half * sum;
 }

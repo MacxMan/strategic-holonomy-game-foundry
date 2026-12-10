@@ -1,7 +1,7 @@
 {
   "name": "strategic-holonomy-game-foundry",
-  "version": "1.0.0",
-  "description": "Zero-dependency deterministic verification foundry certifying five exact strategic-holonomy theorems and five quantitative obstruction walls in Algorithmic Game Theory, Learning Dynamics, Social Choice, and Mechanism Design.",
+  "version": "2.0.0",
+  "description": "Zero-dependency deterministic verification foundry uniting H^1 strategic holonomy with a 17-theorem Rise-Crash-Loop arc across Tri-Centaur Epistemic Control, O-Ring Minimax, Dark Forest Galactic Contact Deterrence, the Zero-Knowledge Bridge, and Adversarial Stress-Test Walls.",
   "type": "module",
   "author": "macxman",
   "license": "MIT",
@@ -15,20 +15,20 @@
   "scripts": {
     "test": "node scripts/run_all.mjs",
     "verify:all": "node scripts/run_all.mjs",
-    "campaign1": "node src/campaign1_candogan_hodge_potential_games.mjs",
-    "campaign2": "node src/campaign2_poincare_recurrence_mwu_divergence.mjs",
-    "campaign3": "node src/campaign3_arrow_condorcet_social_choice_holonomy.mjs",
-    "campaign4": "node src/campaign4_vcg_myerson_satterthwaite_budget_wall.mjs",
-    "campaign5": "node src/campaign5_ppad_nash_vs_cce_complexity_wall.mjs"
+    "campaign1": "node src/campaign1_rise_tri_centaur_hodge.mjs",
+    "campaign2": "node src/campaign2_crash_velocity_oring_mwu.mjs",
+    "campaign3": "node src/campaign3_dark_forest_contact_deterrence.mjs",
+    "campaign4": "node src/campaign4_loop_zk_bridge_mechanisms.mjs",
+    "campaign5": "node src/campaign5_reckoning_adversarial_stress_walls.mjs"
   },
   "keywords": [
     "algorithmic-game-theory",
+    "epistemic-control",
     "hodge-decomposition",
-    "potential-games",
-    "poincare-recurrence",
-    "social-choice",
+    "dark-forest-deterrence",
+    "zero-knowledge-bridge",
     "mechanism-design",
-    "myerson-satterthwaite",
+    "social-choice",
     "ppad",
     "reproducible-verification"
   ]

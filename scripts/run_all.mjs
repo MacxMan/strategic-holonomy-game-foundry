@@ -15,11 +15,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { REFEREE_CONFIG, REFEREE_HASH } from "../src/core/refereeStats.mjs";
-import { runCampaign1 } from "../src/campaign1_candogan_hodge_potential_games.mjs";
-import { runCampaign2 } from "../src/campaign2_poincare_recurrence_mwu_divergence.mjs";
-import { runCampaign3 } from "../src/campaign3_arrow_condorcet_social_choice_holonomy.mjs";
-import { runCampaign4 } from "../src/campaign4_vcg_myerson_satterthwaite_budget_wall.mjs";
-import { runCampaign5 } from "../src/campaign5_ppad_nash_vs_cce_complexity_wall.mjs";
+import { runCampaign1 } from "../src/campaign1_rise_tri_centaur_hodge.mjs";
+import { runCampaign2 } from "../src/campaign2_crash_velocity_oring_mwu.mjs";
+import { runCampaign3 } from "../src/campaign3_dark_forest_contact_deterrence.mjs";
+import { runCampaign4 } from "../src/campaign4_loop_zk_bridge_mechanisms.mjs";
+import { runCampaign5 } from "../src/campaign5_reckoning_adversarial_stress_walls.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");

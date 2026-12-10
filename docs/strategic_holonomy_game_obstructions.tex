@@ -1,96 +1,93 @@
 \documentclass[11pt,a4paper]{article}
-
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
-\usepackage{geometry}
 \usepackage{hyperref}
-\usepackage{microtype}
-
-\geometry{margin=1in}
 
 \newtheorem{theorem}{Theorem}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
 
-\newcommand{\R}{\mathbb{R}}
-
-\title{\textbf{Strategic Holonomy Certificates and Quantitative Obstruction Walls in Algorithmic Game Theory, Learning Dynamics, and Mechanism Design}}
-\author{\texttt{macxman}\\
-\small \url{https://github.com/MacxMan/strategic-holonomy-game-foundry}}
-\date{December 2026}
+\title{\textbf{Rise, Crash, Loop, and Reckoning: Strategic $H^1$ Holonomy, Epistemic Control, Dark Forest Deterrence, and the Zero-Knowledge Bridge}}
+\author{\texttt{macxman}}
+\date{2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present a zero-dependency, deterministic verification foundry (\texttt{strategic-holonomy-game-foundry}, frozen referee hash \texttt{786781ed44da0db4}) extending discrete $H^1$ holonomy diagnostics across five pillars of modern mathematical game theory: Candogan Hodge decomposition of normal-form games, Poincaré recurrence and discrete-time MWU divergence in zero-sum learning, Arrow--Condorcet tournament homology and Gibbard--Satterthwaite manipulation, VCG / Rochet cyclic monotonicity and the Myerson--Satterthwaite bilateral trade deficit, and Braess's Paradox contrasted against the PPAD vs Coarse Correlated Equilibrium complexity chasm. Every exact algebraic and dynamical law is verified to $0\text{--}7.69\times 10^{-13}$ precision and paired with a 260-instance matched benchmark. Strictly honoring epistemic boundaries, this suite does not claim to bypass impossibility theorems or collapse PPAD; rather, it turns classical strategic barriers into reproducible, machine-verifiable holonomy gauges.
+We present \texttt{strategic-holonomy-game-foundry} (v2.0.0), a zero-dependency deterministic verification suite unifying discrete first cohomology ($H^1$ strategic holonomy) in Algorithmic Game Theory with a 17-theorem framework for asymmetric epistemic control, Dark Forest survival deterrence, and recursive galactic contact along a single continuous parameter: verifiable provenance $\gamma \in [0, 1]$. Organized as a five-act dynamical loop---(I) \emph{The Rise} ($\gamma > 0$: Tri-Centaur optima, additive $\mathrm{SNR}^2$, Giant's Paradox, and Candogan Hodge integration), (II) \emph{The Crash} ($\gamma \to 0$: post-hoc velocity inversion, capability-gap homogenization, Epistemic O-Ring corner-attack minimax, and discrete MWU $O(\eta^2)$ divergence), (III) \emph{The Dark Forest} ($\gamma = 0$: Dead-Man's deterrence, KL-optimal nested dual quorums, a 64-civilization galactic contact simulation, and the Attribution Singularity), (IV) \emph{The Loop Back} ($\gamma = 0 \to \gamma > 0$: the Zero-Knowledge Bridge, Specificity--Sybil duality, Condorcet $H^1$ curl, and Myerson--Satterthwaite deficit), and (V) \emph{The Reckoning} (de Finetti correlation floors, Fanatic-Fraction containment, Complexity--Fragility finite $K_{\mathrm{peak}}$ inversion, Coupled O-Ring lock-in, and the $10^{10.05}$ PPAD vs.\ CCE chasm)---every campaign is audited under frozen SHA-256 referee hash \texttt{52c91c7b89661a2a} (\texttt{5/5 VERIFIED} in $2.7\mathrm{s}$).
 \end{abstract}
 
-\section{Introduction and Epistemic Scope}
+\section{Introduction and Epistemic Boundary}
+Strategic interaction across public squares, AI oversight committees, decentralized networks, and existential contact regimes obeys two interlocking invariants: verifiable provenance $\gamma \in [0, 1]$ and discrete strategic holonomy ($H^1$ cyclic curl). Whenever local pairwise incentives fail to integrate into a global scalar potential, or whenever provenance degrades toward $\gamma = 0$, naive scalar metrics lose predictive power while exact structural phase transitions take over.
 
-Multi-agent strategic systems are governed by a recurring geometric dichotomy: \emph{gradient-like (exact)} interaction flows admit potentials, truthful implementation, transitive social rankings, and fast equilibrium convergence, whereas \emph{cyclic ($H^1$ holonomy)} flows induce non-transitive Shapley cycles, Poincaré recurrence, Condorcet paradoxes, Rochet non-implementability, and PPAD computational hardness. This companion repository unifies all five regimes under one frozen verification protocol (\texttt{786781ed44da0db4}), executing in under 2.5 seconds in pure Node.js ($\ge 18$).
+\textbf{Epistemic Boundary.} This repository certifies exact algebraic identities, analytical phase boundaries, deterministic simulations, and matched-null ROC benchmarks (260 instances, 1,500 bootstrap resamples, 1,500 permutation draws per act; all five acts achieve $\mathrm{AUC} = 1.0000$, $p = 0.0007$). It does \emph{not} claim to bypass Arrow, Gibbard--Satterthwaite, or Myerson--Satterthwaite impossibility theorems, nor to collapse $\mathrm{PPAD}$ into $\mathrm{P}$. Every act explicitly constructs and measures its own outer wall.
 
-\section{Summary of Frozen Verification Results}
+\section{Act I (The Rise, $\gamma > 0$): Tri-Centaur Optima and $H^1$ Hodge Foundations}
+\begin{theorem}[Candogan Hodge Decomposition \& Tri-Centaur Rise]
+On any $m \times n$ bimatrix game $(A, B)$, the unilateral-deviation 1-form splits orthogonally as $X = d_0\phi + X_{\mathrm{harm}}$ ($\langle d_0\phi, X_{\mathrm{harm}}\rangle = 0$), with $X_{\mathrm{harm}} = 0$ iff all 4-cycle curls vanish. In an asymmetric public square ($\gamma > 0$):
+\begin{enumerate}
+  \item Concave benefit $B(\mu)$ and convex suspicion $A_H(\mu)$ with $A_H'(1) > B'(1)$ admit a unique interior Individual Centaur peak $\mu_C^* \in (0, 1)$.
+  \item Under orthogonal human--AI blind spots ($\rho_{HA} = 0$), crowd squared epistemic SNR $S(w)$ peaks uniquely at $w^* = \frac{m_A v_H}{m_A v_H + m_H v_A}$ with exact additive law $S(w^*) = S(0) + S(1)$, resolving the Accuracy--Monoculture Paradox ($q_A > q_H$ yet $S(1) < S(0)$ when $\rho_A/\rho_H$ exceeds the accuracy-margin ratio).
+  \item Institutional concession threshold $K_{\mathrm{lose}}^*(\alpha)$ strictly decreases in scale $\alpha$ (Giant's Paradox), while sparse federation pressure $P_{\mathrm{net}}(\phi) = \frac{K\phi^\theta}{1+(K-1)\phi}$ peaks at constant bridge degree $d^* = \frac{\theta}{1-\theta}$.
+\end{enumerate}
+\end{theorem}
 
-Table~\ref{tab:gt-summary} summarizes the frozen verification receipt (\texttt{receipts/latest\_verification.json}, 1{,}500 bootstrap resamples and 1{,}500 permutation draws per campaign).
+\textbf{Verified Receipt \& Outer Wall 1.} Max 4-cycle curl on potential games is $8.88 \times 10^{-16}$; Hodge orthogonality error is $3.42 \times 10^{-16}$; Shapley's $3 \times 3$ game carries exact harmonic fraction $\sqrt{3}/2 = 0.8660$ with $0$ pure Nash equilibria. Individual Centaur $\mu_C^* = 0.4444$ (derivative error $0$), Collective Centaur $w^* = 0.2622$ achieves $S(w^*) = 3.3843$ (additive error $8.88 \times 10^{-16}$) despite monoculture collapse $1.978 \to 1.406$, Giant's Paradox drops $K_{\mathrm{lose}}^*$ from $4.20$ to $1.61$ ($\alpha: 5 \to 500$), and sparse federation ($d^* = 0.5385$) yields a $6.70\times$ gain over centralization. Under $4\times$ Brandolini asymmetry, however, capturing $c^* = \frac{1}{1+r} = 20\%$ of crowd AI flips adoption from shield to drag, while mixing Shapley holonomy collapses pure Nash existence from $100\%$ to $0\%$ ($\mathrm{AUC} = 1.0000$, margin $+0.4673$).
 
-\begin{table}[ht]
+\section{Act II (The Crash, $\gamma \to 0$): Velocity, Homogenization, O-Ring Minimax, and MWU}
+\begin{theorem}[Four Interlocking Public-Square Crash Laws]
+\begin{enumerate}
+  \item \emph{Velocity Inversion:} Under flooding hazard $\lambda$ and post-hoc verification rate $\mu_{\mathrm{ver}}$ ($z = \lambda/\mu_{\mathrm{ver}}$), peak verified reach obeys $E_{\max}(z) = \frac{z^z}{(1+z)^{1+z}} \sim \frac{1}{e(1+z)} \to 0$.
+  \item \emph{Capability-Gap Homogenization:} Ambient spillover at rate $\kappa w$ destroys Collective Centaur diversity at horizon $T_{\mathrm{homog}}^* = \frac{1}{\kappa w}\ln\frac{1}{1-R} \sim \frac{1}{\kappa w}\sqrt{S_H/S_A} \to 0$ as AI pulls ahead ($S_A \gg S_H$).
+  \item \emph{Epistemic O-Ring Minimax:} For $\mathcal{A} = \alpha \prod_{i=1}^3(1 - a_i/h_i)$, strict concavity of $\ln\mathcal{A}$ implies by Bauer's Maximum Principle that optimal adversaries place $100\%$ of attack budget on $\arg\min_i h_i$, giving kill-switch $A_P^{\mathrm{kill}} = \min(h_1, h_2, h_3)$.
+  \item \emph{Dynamic $H^1$ Crash:} Continuous RPS preserves $D_{\mathrm{KL}}(p^*\,\|\,p)$, whereas discrete MWU expands KL at $O(\eta^2)$ per step toward simplex boundary collapse.
+\end{enumerate}
+\end{theorem}
+
+\textbf{Verified Receipt \& Outer Wall 2.} Velocity ceiling error is $1.11 \times 10^{-16}$ (reach drops to $0.0073$ at $z = 50$); homogenization horizon shrinks $10.74\times$ as $S_A/S_H$ rises from $4$ to $256$; O-Ring simplex sweep confirms corner dominance ($0.2000$ vs.\ $0.5720$ equal split, error $0$) and exact $0$ marginal return on over-hardening Layer 1; continuous RPS holds KL drift to $2.62 \times 10^{-12}$ (Poincar\'e return $3 \times 10^{-4}$), while discrete MWU diverges with log-log slope $2.0809$ ($R^2 = 1.0000$, $11.17\times$ KL explosion, $\min p_i = 8.61 \times 10^{-4}$; $\mathrm{AUC} = 1.0000$, margin $+0.2454$).
+
+\section{Act III (The Dark Forest, $\gamma = 0$): Dual Quorums and Galactic Contact}
+\begin{theorem}[Dual-Quorum Survival \& The Attribution Singularity]
+First-strike deterrence requires $K \ge K_{\mathrm{deter}}^* = \lceil \ln(1 - \pi_{\mathrm{threat}}/q_{\mathrm{third}})/\ln p_s\rceil$. Nesting an inner $u$-of-$M$ liveness quorum inside an outer $t$-of-$K$ beacon quorum drives misfire, kinetic decapitation, and covert subversion exponentially to zero iff $p_s + \epsilon < 1$ and $p_c + \eta < 1$, stabilizing $N$ civilizations over $T$ epochs with $K = O(\ln(NT/\alpha_{\mathrm{risk}}))$. Quiet deterrence overtakes Pure Stealth past $T^* = \sigma K_{\mathrm{deter}}^*/(-\ln(1 - d_0\pi_{\mathrm{hostile}}))$. However, whenever strike attribution falls to $a_{\mathrm{attr}} \le a_{\mathrm{attr}}^* := \pi_{\mathrm{threat}}/q_{\mathrm{third}}$, deterrence fails for every finite $K$.
+\end{theorem}
+
+\textbf{Verified Receipt \& Outer Wall 3.} Across 20 sweeps $K_{\mathrm{deter}}^*$ has $0$ errors; exact KL-balance fractions $\tau^* = 0.3598$ (err $3.89 \times 10^{-16}$) and $\nu^* = 0.3945$ (err $2.22 \times 10^{-16}$) cut $K=45$ tail risk from $90.06\%$ (naive $1$-of-$K$) to $1.13 \times 10^{-10}$. In the live $N=64, T=120$ recursive galactic contact simulation, Dual-Quorum Quiet Deterrence achieves $100.0\%$ survival vs.\ $10.9\%$ for Pure Stealth and $0.0\%$ for Loud Shout and Naive $1$-of-$K$. Yet at $a_{\mathrm{attr}} \le 0.50$, deterrence collapses even at $K = 10{,}000$ beacons ($\mathrm{AUC} = 1.0000$, margin $+0.4846$).
+
+\section{Act IV (The Loop Back, $\gamma = 0 \to \gamma > 0$): Zero-Knowledge Bridge and Civic Loops}
+\begin{theorem}[Zero-Knowledge Genesis Law \& Sybil Duality]
+A dynamically incentive-compatible trust trajectory $0 = x_0 < \dots < x_n = 1$ satisfies $W(x_k + \Delta x_k) \le \frac{g(x_k)}{1-\delta} + \Pi_{\mathrm{deter}}(x_k)$, forcing $W(\Delta x_0) = 0$ at $x_0 = 0$. On an append-only public log with Sybil bond $s_{\mathrm{id}}$, shotgun-oracle forgery is strictly unprofitable iff $s_{\mathrm{id}} N_{\mathrm{out}} > V$.
+\end{theorem}
+
+\textbf{Verified Receipt \& Outer Wall 4.} Non-zero genesis windfall freezes contact at $x = 0$, whereas a location-blind ZK handshake ($W(\Delta x_0) = 0$) widens the corridor recursively ($0 \to 0.04 \to 0.115 \to 0.268 \to 0.527 \to 0.905 \to 1.000$) in $5$ epochs. Sybil profit flips from $+25.00$ to $-0.50$; public-square invariants certify Condorcet Borda gradient $0$ / $H^1$ curl $1.0000$, VCG misreport gain $0$, and Myerson Revenue Equivalence ($3.33 \times 10^{-16}$ across $n = 2..6$). Re-entering $\gamma > 0$ immediately hits $4/4$ Gibbard--Satterthwaite manipulation witnesses and the exact $-1/6$ ($-0.166667$, err $2.78 \times 10^{-17}$) Myerson--Satterthwaite bilateral trade deficit ($\mathrm{AUC} = 1.0000$, margin $+0.4804$).
+
+\section{Act V (The Reckoning): Breaking Idealizations and the PPAD Wall}
+\begin{theorem}[Adversarial Stress-Test Walls]
+\begin{enumerate}
+  \item \emph{de Finetti Correlation Floor:} Exchangeable correlation $\rho > 0$ forces $\lim_{K\to\infty} P(\bar{X}_K \ge \tau) = P(P \ge \tau) > 0$; exponential security requires $L$ independent stacks with $p_s^{\mathrm{eff}} + \epsilon^{\mathrm{eff}} < 1$.
+  \item \emph{Fanatic Containment Shift:} For fanatic prior $\phi_F > \phi_F^*(x) = \left(1 + \frac{(1-\delta)L_D h(x)}{g_D(x)}\right)^{-1}$, punitive deterrence drops out identically and Bayesian screening rounds $m^*(x)$ diverge as $\Lambda \to 1^-$.
+  \item \emph{Complexity--Fragility \& Coupled O-Ring Lock-In:} Complexity drag $p_s(K)+\epsilon(K)\to 1$ forces $E(K) = K D^*(K)$ to peak at finite $K_{\mathrm{peak}}$ where elasticity $-\frac{K}{D^*}\frac{dD^*}{dK} = 1$, crashing past $K_{\mathrm{peak}}$. Coupled O-Ring hardening fails whenever $\det J = \partial_1 h_1 \partial_2 h_2 - |\partial_1 h_2||\partial_2 h_1| \le 0$.
+\end{enumerate}
+\end{theorem}
+
+\textbf{Verified Receipt \& Outer Wall 5.} At $\mu = 0.25, \tau = 0.50, \rho = 0.10$, the exact Beta--Binomial floor is $5.30\%$ at $K = \infty$ ($L = 23$ independent stacks restore $D_{\mathrm{stack}}^* = 0.6178$). Fanatic prior $\phi_F > 16.67\%$ freezes the ZK Bridge with $0$ deterrence sensitivity while screening diverges from $3$ ($\Lambda = 0.50$) to $1{,}409$ rounds ($\Lambda = 0.999$). Security exponent $E(K)$ peaks at $K_{\mathrm{peak}} = 19.58$ (elasticity $1.00000$) and crashes to $0.0149$ at $K = 65$; coupled Jacobian flips from $+0.94$ to $-0.08$ (Pareto Lock-In). Computationally, Braess PoA equals $4/3$ (err $0$), Sperner counts remain odd $[1, 13, 31, 55, 91]$, adversarial MWU achieves CCE regret slope $-0.4999$, and PPAD vs.\ CCE spans a $10^{10.05}$ query chasm at $d=10, \epsilon=0.05$ ($\mathrm{AUC} = 1.0000$, margin $+0.4575$).
+
+\begin{table}[h]
 \centering
 \small
-\begin{tabular}{@{}clcccc@{}}
+\begin{tabular}{@{}clccc@{}}
 \toprule
-\# & Campaign & Exact Residual & Holonomy AUC & Margin & Outer Wall Metric \\
+Act & Theme & Exact Error / Metric & Referee AUC (Margin) & Status \\
 \midrule
-1 & Candogan Hodge \& Shapley & Curl $7.77\times 10^{-16}$, Ortho $2.90\times 10^{-16}$ & $0.9994$ & $+0.1565$ & Pure Nash $100\%\to 0\%$ ($\eta:0\to 1$) \\
-2 & Replicator KL \& MWU Wall & KL drift $7.69\times 10^{-13}$, return $3.98\times 10^{-6}$ & $0.9985$ & $+0.4492$ & MWU slope $2.08$, KL $12.89\times$ \\
-3 & Arrow--Condorcet Holonomy & Grad $0.00$, Ortho $1.14\times 10^{-16}$ & $0.9999$ & $+0.4840$ & $4/4$ classic rules manipulable \\
-4 & VCG \& Myerson--Satterthwaite & RevEq $2.22\times 10^{-16}$, gain $0.00$ & $1.0000$ & $+0.4544$ & Deficit $-1/6$ (err $2.78\times 10^{-17}$) \\
-5 & Braess PoA \& PPAD vs CCE & PoA $4/3$ (err $0$), CCE $-0.4994$ & $1.0000$ & $+0.3496$ & PPAD/CCE chasm $10^{10.01}$ ($d=10$) \\
+I & The Rise ($\gamma > 0$) & Curl $8.88\times 10^{-16}$, $\mathrm{SNR}^2$ $8.88\times 10^{-16}$ & $1.0000$ ($+0.4673$) & VERIFIED \\
+II & The Crash ($\gamma \to 0$) & Vel $1.11\times 10^{-16}$, MWU slope $2.08$ & $1.0000$ ($+0.2454$) & VERIFIED \\
+III & The Dark Forest ($\gamma = 0$) & Dual KL $3.89\times 10^{-16}$, Sim $100\%$ vs $10.9\%$ & $1.0000$ ($+0.4846$) & VERIFIED \\
+IV & The Loop Back ($0 \to >0$) & ZK $5$ epochs, Myerson $3.33\times 10^{-16}$ & $1.0000$ ($+0.4804$) & VERIFIED \\
+V & The Reckoning (Stress Walls) & Floor $5.30\%$, $K_{\mathrm{peak}}=19.58$, $10^{10.05}$ & $1.0000$ ($+0.4575$) & VERIFIED \\
 \bottomrule
 \end{tabular}
-\caption{Frozen verification summary for \texttt{strategic-holonomy-game-foundry} (\texttt{5/5 VERIFIED}, all permutation $p=0.0007$).}
-\label{tab:gt-summary}
+\caption{Full Five-Act Frozen Verification Summary (Hash \texttt{52c91c7b89661a2a}, all $p = 0.0007$).}
 \end{table}
-
-\section{Five Certified Theorems and Obstruction Walls}
-
-\subsection{Campaign 1: Candogan Hodge Decomposition and Shapley's Non-Transitive Wall}
-\begin{theorem}[Orthogonal Strategic Decomposition and Pure-Nash Collapse]
-Every finite bimatrix game unilateral-deviation flow decomposes orthogonally as $X = X_{\mathrm{pot}} \oplus X_{\mathrm{harm}}$, with $X_{\mathrm{harm}} = 0$ iff every 4-cycle curl vanishes (exact potential game). Shapley's $3\times 3$ game has exact harmonic fraction $\sqrt{3}/2 \approx 0.8660$ and zero pure Nash equilibria.
-\end{theorem}
-Verification certifies 4-cycle zero-curl to $7.77\times 10^{-16}$, Hodge orthogonality to $2.90\times 10^{-16}$, Pythagorean law to $4.39\times 10^{-16}$, harmonic holonomy AUC $0.9994$ (margin $+0.1565$), and homotopy collapse of pure Nash existence from $100\%$ at $\eta = 0$ to $0\%$ at $\eta = 1$.
-
-\subsection{Campaign 2: Replicator KL-Hamiltonian and Bailey--Piliouras MWU Divergence}
-\begin{theorem}[Continuous Hamiltonian Conservation vs Discrete Boundary Divergence]
-Under continuous-time replicator dynamics on Rock--Paper--Scissors, $D_{\mathrm{KL}}(p^* \| p(t))$ is strictly conserved, inducing Poincaré recurrence while time-average play approaches $p^*$. Under discrete Multiplicative Weights Update with step size $\eta > 0$, $D_{\mathrm{KL}}(p^* \| p_t)$ grows strictly monotonically at $\Theta(\eta^2)$ per round.
-\end{theorem}
-Verification certifies KL drift $7.69\times 10^{-13}$, Poincaré return $3.98\times 10^{-6}$, last-iterate distance $\ge 0.2676$ vs time-average $0.0398$, skew-symplectic AUC $0.9985$ (margin $+0.4492$), quadratic step-size slope $2.0802$ ($R^2 = 0.9999$), and $12.89\times$ KL explosion after 500 MWU steps.
-
-\subsection{Campaign 3: Arrow--Condorcet Holonomy and Gibbard--Satterthwaite Wall}
-\begin{theorem}[Tournament Hodge Decomposition and Universal Manipulability]
-Every pairwise majority tournament decomposes orthogonally into Borda gradient flow plus $H^1$ Condorcet cycle curl (100\% curl on the 3-voter Condorcet cycle). For $m \ge 3$ candidates, Plurality, Borda, Copeland, and Instant-Runoff Voting each admit explicit strict unilateral ballot manipulation.
-\end{theorem}
-Verification certifies Condorcet Borda gradient $0$, $H^1$ curl fraction $1$, Hodge orthogonality $1.14\times 10^{-16}$, tournament curl AUC $0.9999$ (margin $+0.4840$), and explicit manipulation witnesses for all $4/4$ rules.
-
-\subsection{Campaign 4: VCG, Rochet Cyclic Monotonicity, and Myerson--Satterthwaite Wall}
-\begin{theorem}[Revenue Equivalence and Exact Bilateral Trade Deficit]
-VCG auctions are dominant-strategy truthful (zero unilateral misreporting gain), First- and Second-Price auctions yield identical expected revenue $(n-1)/(n+1)$ for $n$ i.i.d.\ $U[0,1]$ bidders, and optimal reserve $r^* = 1/2$ lifts $n=2$ revenue by $+25\%$. Conversely, efficient bilateral trade on $v, c \sim U[0,1]$ incurs an irreducible budget deficit of exactly $-1/6$.
-\end{theorem}
-Verification certifies VCG gain $0$, Gauss--Legendre revenue equivalence error $2.22\times 10^{-16}$, reserve lift error $0$, Rochet cyclic-monotonicity AUC $1.0000$ (margin $+0.4544$), and exact Myerson--Satterthwaite deficit $-0.166667$ to $2.78\times 10^{-17}$.
-
-\subsection{Campaign 5: Braess Paradox, Sperner Parity, and the PPAD vs CCE Wall}
-\begin{theorem}[Affine $4/3$ Price of Anarchy, Odd Sperner Parity, and PPAD Chasm]
-Braess's zero-cost shortcut degrades equilibrium latency from $3/2$ to $2$ (exact PoA $4/3$). Every valid 2D Sperner triangulation yields an odd count of panchromatic triangles, and MWU external regret decays as $O(T^{-1/2})$ (yielding polynomial-time CCE), while Sperner/PPAD Nash path-following scales exponentially as $(1/\varepsilon)^d$.
-\end{theorem}
-Verification certifies PoA error $0$, odd Sperner counts $[3, 5, 11, 19, 27]$, CCE regret slope $-0.4994$, PPAD obstruction AUC $1.0000$ (margin $+0.3496$), exact 2D snake path $361$ at $K = 20$, and a $10^{10.01}$ PPAD-vs-CCE complexity chasm at $d = 10, \varepsilon = 0.05$.
-
-\begin{thebibliography}{9}
-\bibitem{Candogan} O.~Candogan, I.~Menache, A.~Ozdaglar, and P.~A.~Parrilo, \emph{Flows and decompositions of games: Harmonic and potential games}, Math.\ Oper.\ Res.\ 36 (2011), 474--503.
-\bibitem{BaileyPiliouras} J.~P.~Bailey and G.~Piliouras, \emph{Multiplicative weights update in zero-sum games}, Proc.\ ACM EC (2018), 321--338.
-\bibitem{JiangLim} X.~Jiang, L.-H.~Lim, Y.~Yao, and Y.~Ye, \emph{Statistical ranking and combinatorial Hodge theory}, Math.\ Program.\ 127 (2011), 203--244.
-\bibitem{MS} R.~B.~Myerson and M.~A.~Satterthwaite, \emph{Efficient mechanisms for bilateral trading}, J.\ Econom.\ Theory 29 (1983), 265--281.
-\bibitem{DGP} C.~Daskalakis, P.~W.~Goldberg, and C.~H.~Papadimitriou, \emph{The complexity of computing a Nash equilibrium}, SIAM J.\ Comput.\ 39 (2009), 195--259.
-\end{thebibliography}
 
 \end{document}
